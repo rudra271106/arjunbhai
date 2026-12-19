@@ -3,450 +3,280 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>RAGHU BHAI TELGU | Official VIP Channel</title>
+  <title>ALL ROUNDER | Official Telegram Channel</title>
 
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --gold-primary: #f5cf6d;
-      --gold-secondary: #c5973e;
-      --gold-dark: #8c641d;
-      --gold-gradient: linear-gradient(135deg, #fae08f 0%, #d4a34b 50%, #996e23 100%);
-      --gold-glow: 0 0 25px rgba(245, 207, 109, 0.45);
-      --bg-dark: #07080a;
-      --card-bg: rgba(18, 20, 26, 0.75);
-      --card-border: rgba(245, 207, 109, 0.28);
-      --telegram-blue: #2AABEE;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      background-color: var(--bg-dark);
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
+      font-family: 'Outfit', sans-serif;
+      background-color: #050811;
+      color: #ffffff;
       overflow-x: hidden;
-      padding: 24px 16px;
+      touch-action: manipulation;
+    }
+    .font-sport {
+      font-family: 'Rajdhani', sans-serif;
     }
 
-    /* Ambient Luxury Lighting */
-    .bg-light-1 {
-      position: fixed;
-      top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, rgba(212, 163, 75, 0.18) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
+    /* Neon Glow Effects */
+    .glow-gold {
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.45);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.45);
+    }
+    .glow-green {
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.5);
     }
 
-    .bg-light-2 {
-      position: fixed;
-      bottom: -60px;
-      right: -60px;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(140, 100, 29, 0.15) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
+    /* Pulse Animations */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.96); opacity: 0.8; }
+      50% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(0.96); opacity: 0.8; }
+    }
+    .pulse-btn {
+      animation: pulse-ring 1.8s infinite ease-in-out;
     }
 
-    /* Outer Wrapper Card */
-    .luxury-card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 420px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      padding: 34px 22px 28px;
-      text-align: center;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 40px rgba(197, 151, 62, 0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    /* Shimmer Effect on CTA */
+    @keyframes shimmer {
+      0% { transform: translateX(-150%); }
+      100% { transform: translateX(150%); }
     }
-
-    /* Crown / Brand Badge */
-    .badge-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      background: rgba(245, 207, 109, 0.08);
-      border: 1px solid rgba(245, 207, 109, 0.35);
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--gold-primary);
-      margin-bottom: 22px;
-    }
-
-    .badge-top i {
-      color: var(--gold-primary);
-      font-size: 11px;
-    }
-
-    /* Profile Avatar / Logo with Gold Ring */
-    .avatar-wrapper {
-      position: relative;
-      width: 106px;
-      height: 106px;
-      margin: 0 auto 20px;
-    }
-
-    .avatar-glow-ring {
+    .animate-shimmer {
       position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--gold-primary), #fff3b0, var(--gold-secondary), #3a2707, var(--gold-primary));
-      animation: spinRing 6s linear infinite;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: shimmer 2.2s infinite ease-in-out;
     }
 
-    @keyframes spinRing {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .avatar-img-box {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #111317;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border: 3px solid #07080a;
-    }
-
-    .avatar-img-box i {
-      font-size: 46px;
-      color: var(--gold-primary);
-      filter: drop-shadow(0 2px 8px rgba(245, 207, 109, 0.4));
-    }
-
-    /* Channel Name */
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      background: var(--gold-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .verified-icon {
-      color: #00d26a;
-      -webkit-text-fill-color: #00d26a;
-      font-size: 19px;
-    }
-
-    .tagline {
-      font-size: 13px;
-      font-weight: 500;
-      color: #9da3af;
-      margin-bottom: 24px;
-      letter-spacing: 0.4px;
-    }
-
-    /* Feature Highlights */
-    .highlights-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      margin-bottom: 26px;
-    }
-
-    .pill-item {
-      flex: 1;
-      padding: 9px 8px;
-      background: rgba(255, 255, 255, 0.03);
+    /* Glassmorphism card */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 600;
-      color: #e5e7eb;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      align-items: center;
     }
 
-    .pill-item i {
-      font-size: 13px;
-      color: var(--gold-primary);
-    }
-
-    /* Call to Action Button - PLACED DIRECTLY ABOVE TIMER */
-    .cta-container {
-      width: 100%;
-      margin-bottom: 22px;
-    }
-
-    .cta-button {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      padding: 18px 24px;
-      background: var(--gold-gradient);
-      border: none;
-      border-radius: 18px;
-      color: #120e03;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(212, 163, 75, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      animation: ctaPulse 2s infinite ease-in-out;
-    }
-
-    .cta-button:active {
-      transform: scale(0.97);
-    }
-
-    @keyframes ctaPulse {
-      0% {
-        box-shadow: 0 8px 20px rgba(212, 163, 75, 0.35);
-      }
-      50% {
-        box-shadow: 0 14px 32px rgba(212, 163, 75, 0.65);
-      }
-      100% {
-        box-shadow: 0 8px 20px rgba(212, 163, 75, 0.35);
-      }
-    }
-
-    /* Button Shimmer Flare */
-    .cta-button::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -70%;
-      width: 50%;
-      height: 200%;
-      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.5), transparent);
-      transform: rotate(25deg);
-      animation: shimmerLight 3s infinite;
-    }
-
-    @keyframes shimmerLight {
-      0% { left: -70%; }
-      30%, 100% { left: 140%; }
-    }
-
-    /* 15s Radial Countdown Timer */
-    .timer-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .circular-timer {
-      position: relative;
-      width: 74px;
-      height: 74px;
-    }
-
-    .circular-timer svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .circular-timer circle {
-      cx: 37;
-      cy: 37;
-      r: 32;
-      stroke-width: 4;
-      fill: transparent;
-    }
-
-    .timer-bg {
-      stroke: rgba(255, 255, 255, 0.08);
-    }
-
-    .timer-progress {
-      stroke: var(--gold-primary);
-      stroke-linecap: round;
-      stroke-dasharray: 201.06; /* 2 * PI * 32 */
-      stroke-dashoffset: 0;
+    /* Circle Timer Animation */
+    .countdown-svg circle {
       transition: stroke-dashoffset 1s linear;
-    }
-
-    .timer-number {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .timer-caption {
-      font-size: 11px;
-      color: #7d8493;
-      letter-spacing: 0.3px;
-    }
-
-    .security-note {
-      font-size: 10.5px;
-      color: #636b79;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 8px;
-    }
-
-    .security-note i {
-      color: #00d26a;
     }
   </style>
 </head>
-<body>
+<body class="relative min-h-screen flex flex-col justify-between items-center px-4 py-6 selection:bg-cyan-500 selection:text-white">
 
-  <div class="bg-light-1"></div>
-  <div class="bg-light-2"></div>
+  <!-- Ambient Background Lighting Glows -->
+  <div class="fixed top-[-10%] left-[-15%] w-72 h-72 md:w-96 md:h-96 bg-amber-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="fixed bottom-[-10%] right-[-15%] w-72 h-72 md:w-96 md:h-96 bg-cyan-500/20 rounded-full blur-[100px] pointer-events-none"></div>
 
-  <main class="luxury-card">
-    <!-- Top Privilege Tag -->
-    <div class="badge-top">
-      <i class="fa-solid fa-crown"></i>
-      Official VIP Member Access
+  <!-- Header Alert / Live Status -->
+  <header class="w-full max-w-md flex items-center justify-between py-2 px-4 rounded-full glass-card border border-emerald-500/30 mb-5">
+    <div class="flex items-center gap-2">
+      <span class="relative flex h-3 w-3">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+      </span>
+      <span class="text-xs uppercase tracking-wider font-bold text-emerald-400">Live Reports Active</span>
     </div>
+    <div class="text-xs text-slate-300 font-semibold flex items-center gap-1">
+      <i class="fa-solid fa-users text-cyan-400 text-[11px]"></i>
+      <span id="memberCount">184,520</span> Subs
+    </div>
+  </header>
 
-    <!-- Luxury Avatar Profile -->
-    <div class="avatar-wrapper">
-      <div class="avatar-glow-ring"></div>
-      <div class="avatar-img-box">
-        <i class="fa-brands fa-telegram"></i>
+  <!-- Main Conversion Container -->
+  <main class="w-full max-w-md flex flex-col items-center text-center">
+
+    <!-- Profile DP Card with Crown & Rotating Border -->
+    <div class="relative mb-5 group">
+      <!-- Rotating Conic Border -->
+      <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-amber-400 via-cyan-400 to-emerald-400 opacity-90 blur-[2px] animate-spin" style="animation-duration: 8s;"></div>
+
+      <!-- Crown Badge -->
+      <div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-r from-amber-300 to-amber-500 text-slate-950 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider flex items-center gap-1 shadow-lg shadow-amber-500/50">
+        <i class="fa-solid fa-crown text-xs text-amber-950"></i>ALL ROUNDER
+      </div>
+
+      <!-- Avatar Container -->
+      <div class="relative w-28 h-28 rounded-full bg-slate-900 border-2 border-amber-400/80 flex flex-col items-center justify-center overflow-hidden z-10 shadow-2xl">
+        <!-- Coin Icon Graphic -->
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center mb-1 shadow-inner shadow-black/40">
+          <i class="fa-solid fa-coins text-slate-950 text-xl"></i>
+        </div>
+        <span class="font-sport font-extrabold text-sm tracking-wider text-white">ALL ROUNDER</span>
+      </div>
+
+      <!-- Verified Badge Icon -->
+      <div class="absolute bottom-0 right-0 z-20 bg-cyan-500 text-white w-7 h-7 rounded-full flex items-center justify-center border-2 border-slate-950 shadow-md">
+        <i class="fa-solid fa-check text-xs font-bold"></i>
       </div>
     </div>
 
-    <!-- Channel Name & Verified Shield -->
-    <h1 class="brand-title">
-      ARJUN BHAI
-      <i class="fa-solid fa-circle-check verified-icon"></i>
+    <!-- Title & Brand Information -->
+    <h1 class="text-3xl font-extrabold font-sport tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-white to-cyan-300 flex items-center justify-center gap-2">
+      MALIK
+      <i class="fa-solid fa-circle-check text-cyan-400 text-xl"></i>
     </h1>
-    <p class="tagline">Exclusive Daily Updates & VIP Community Channel</p>
+    <p class="text-xs uppercase tracking-widest text-amber-400 font-bold mt-1">
+      ★ India's #1 Cricket Toss & Match Analyst ★
+    </p>
 
-    <!-- Key Highlights Grid -->
-    <div class="highlights-row">
-      <div class="pill-item">
-        <i class="fa-solid fa-bolt"></i>
-        <span>Instant Access</span>
+    <!-- Social Proof Badges Grid -->
+    <div class="grid grid-cols-3 gap-2 w-full my-5">
+      <div class="glass-card p-2.5 rounded-xl border border-white/5">
+        <div class="font-sport text-lg font-bold text-amber-400">98.4%</div>
+        <div class="text-[10px] text-slate-400 font-medium leading-tight">Accuracy Rate</div>
       </div>
-      <div class="pill-item">
-        <i class="fa-solid fa-shield-halved"></i>
-        <span>100% Free Entry</span>
+      <div class="glass-card p-2.5 rounded-xl border border-white/5">
+        <div class="font-sport text-lg font-bold text-cyan-400">100%</div>
+        <div class="text-[10px] text-slate-400 font-medium leading-tight">Free Reports</div>
       </div>
-      <div class="pill-item">
-        <i class="fa-solid fa-chart-line"></i>
-        <span>Accurate Info</span>
+      <div class="glass-card p-2.5 rounded-xl border border-white/5">
+        <div class="font-sport text-lg font-bold text-emerald-400">5+ Yrs</div>
+        <div class="text-[10px] text-slate-400 font-medium leading-tight">Experience</div>
       </div>
     </div>
 
-    <!-- PRIMARY CTA BUTTON (Directly Above Countdown) -->
-    <div class="cta-container">
-      <a href="https://telegram.me/+Il74r2bNMbFhZDk1" class="cta-button" id="joinBtn" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-telegram fa-xl"></i>
-        <span>JOIN NOW TELEGRAM</span>
-      </a>
-    </div>
+    <!-- 15-Second Circular Dynamic Timer -->
+    <div class="glass-card p-4 rounded-2xl w-full border border-amber-500/20 mb-5 relative overflow-hidden">
+      <div class="flex items-center justify-center gap-4">
+        <!-- Circular Progress Ring -->
+        <div class="relative w-16 h-16 flex items-center justify-center">
+          <svg class="w-full h-full transform -rotate-90 countdown-svg" viewBox="0 0 36 36">
+            <path
+              class="text-slate-800"
+              stroke-width="3"
+              stroke="currentColor"
+              fill="none"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <path
+              id="countdownCircle"
+              class="text-amber-400 stroke-current"
+              stroke-width="3.2"
+              stroke-dasharray="100, 100"
+              stroke-linecap="round"
+              fill="none"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="countdownNumber" class="text-lg font-extrabold font-sport text-white">15</span>
+            <span class="text-[8px] uppercase tracking-tighter text-slate-400 -mt-1">sec</span>
+          </div>
+        </div>
 
-    <!-- 15-SECOND RADIAL TIMER (Placed Directly Under CTA) -->
-    <div class="timer-section">
-      <div class="circular-timer">
-        <svg>
-          <circle class="timer-bg"></circle>
-          <circle class="timer-progress" id="timerProgress"></circle>
-        </svg>
-        <div class="timer-number" id="countdown">15</div>
+        <div class="text-left">
+          <h2 class="text-sm font-bold text-white uppercase tracking-wide">Auto-Redirecting...</h2>
+          <p class="text-xs text-slate-300">Opening official Telegram channel in <span id="textCountdown" class="text-amber-400 font-bold">15</span> seconds</p>
+          <p class="text-[10px] text-emerald-400 font-medium mt-0.5"><i class="fa-solid fa-lock-open text-[9px] mr-1"></i>Free Entry Pass Activated</p>
+        </div>
       </div>
-      <span class="timer-caption">Auto redirecting to VIP channel in seconds...</span>
+
+      <!-- Linear progress track -->
+      <div class="w-full bg-slate-800/80 rounded-full h-1.5 mt-3 overflow-hidden">
+        <div id="linearProgressBar" class="bg-gradient-to-r from-amber-400 to-cyan-400 h-1.5 rounded-full transition-all duration-1000 w-full"></div>
+      </div>
     </div>
 
-    <div class="security-note">
-      <i class="fa-solid fa-lock"></i> End-to-end encrypted Telegram link
+    <!-- High-Converting Pulsing Telegram CTA Button -->
+    <a href="https://t.me/+w9y-rykEKa40NmNl" class="pulse-btn relative w-full overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-600 to-cyan-500 text-white font-sport font-black text-xl py-4 px-6 tracking-wider uppercase shadow-xl glow-cyan flex items-center justify-center gap-3 transition-transform active:scale-95 group">
+      <div class="animate-shimmer"></div>
+      <i class="fa-brands fa-telegram text-3xl group-hover:rotate-12 transition-transform"></i>
+      <span>JOIN ALL ROUNDER</span>
+    </a>
+
+    <!-- Secondary Direct CTA Link -->
+    <a href="https://t.me/+hMpyVR8-2ZM5N2Jl" class="mt-3.5 text-xs font-semibold text-slate-300 hover:text-amber-400 flex items-center gap-1.5 transition-colors">
+      <span>Not redirected automatically? Click here to join</span>
+      <i class="fa-solid fa-arrow-right text-[10px]"></i>
+    </a>
+
+    <!-- Features / Bullet Highlights -->
+    <div class="glass-card w-full rounded-2xl p-4 mt-5 text-left border border-white/5 space-y-2.5">
+      <div class="flex items-start gap-2.5">
+        <div class="bg-amber-500/20 text-amber-400 rounded-lg p-1.5 mt-0.5 text-xs">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold text-slate-200">Instant Match & Toss Update</h3>
+          <p class="text-[11px] text-slate-400">Get Toss prediction 30-45 mins before official match start.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <div class="bg-emerald-500/20 text-emerald-400 rounded-lg p-1.5 mt-0.5 text-xs">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold text-slate-200">100% Genuine & Trusted</h3>
+          <p class="text-[11px] text-slate-400">Regular match sessions with pure statistical research.</p>
+        </div>
+      </div>
     </div>
+
   </main>
 
+  <!-- Sticky Bottom Mobile Join Bar -->
+  <div class="sticky bottom-2 w-full max-w-md pt-3 z-30">
+    <div class="glass-card border border-cyan-500/30 rounded-2xl p-2.5 flex items-center justify-between shadow-2xl backdrop-blur-md">
+      <div class="flex items-center gap-2 pl-2">
+        <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400">
+          <i class="fa-solid fa-crown text-xs"></i>
+        </div>
+        <div class="text-left">
+          <p class="text-[11px] font-bold text-white leading-tight">ALL ROUNDER</p>
+          <p class="text-[9px] text-slate-400">Free Session Open</p>
+        </div>
+      </div>
+      <a href="https://t.me/+rD1t3ieCZK00ZDI1" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-black uppercase tracking-wider py-2.5 px-4 rounded-xl shadow-md glow-green transition active:scale-95 flex items-center gap-1.5">
+        <span>JOIN FREE</span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Countdown & Auto-Redirect Logic -->
   <script>
-    (function() {
-      const destinationURL = "https://telegram.me/+Il74r2bNMbFhZDk1";
-      const totalSeconds = 3;
-      let remainingSeconds = totalSeconds;
+    const targetTelegramUrl = "https://t.me/+rD1t3ieCZK00ZDI1";
+    const totalSeconds = 13;
+    let remainingSeconds = totalSeconds;
 
-      const countdownEl = document.getElementById("countdown");
-      const progressEl = document.getElementById("timerProgress");
-      const circumference = 2 * Math.PI * 32; // ~201.06px
+    const countNumEl = document.getElementById("countdownNumber");
+    const countTextEl = document.getElementById("textCountdown");
+    const circleEl = document.getElementById("countdownCircle");
+    const linearProgressEl = document.getElementById("linearProgressBar");
 
-      function updateTimerDisplay() {
-        countdownEl.textContent = remainingSeconds;
-        const progressRatio = remainingSeconds / totalSeconds;
-        const offset = circumference * (1 - progressRatio);
-        progressEl.style.strokeDashoffset = offset;
+    const timerInterval = setInterval(() => {
+      remainingSeconds--;
+
+      if (remainingSeconds >= 0) {
+        // Text & number updates
+        countNumEl.textContent = remainingSeconds;
+        countTextEl.textContent = remainingSeconds;
+
+        // Circular stroke offset calculation (stroke-dasharray="100, 100")
+        const progressPercentage = (remainingSeconds / totalSeconds) * 100;
+        circleEl.setAttribute("stroke-dasharray", `${progressPercentage}, 100`);
+
+        // Linear bar update
+        linearProgressEl.style.width = `${progressPercentage}%`;
       }
 
-      updateTimerDisplay();
-
-      const timerInterval = setInterval(function() {
-        remainingSeconds--;
-
-        if (remainingSeconds >= 0) {
-          updateTimerDisplay();
-        }
-
-        if (remainingSeconds <= 0) {
-          clearInterval(timerInterval);
-          window.location.href = destinationURL;
-        }
-      }, 1000);
-    })();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        // Execute automatic Telegram redirect
+        window.location.href = targetTelegramUrl;
+      }
+    }, 1000);
   </script>
+
 </body>
 </html>
